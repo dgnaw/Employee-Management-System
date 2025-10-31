@@ -1,0 +1,42 @@
+<form th:action="@{/saveEmployee}" th:object="${employee}" method="POST" autocomplete="off" th:fragment="form">
+    <input type="hidden" th:field="*{id}">
+
+    <div class="modal-header">
+        <h5 class="modal-title" th:text="${employee.id == null} ? 'Add New Employee' : 'Update Employee'"></h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" th:field="*{name}" id="name" class="form-control" placeholder="Enter full name" required>
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="text-danger small"></div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" th:field="*{email}" id="email" class="form-control" placeholder="Enter email" required>
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small"></div>
+        </div>
+        <div class="form-group">
+            <label for="department">Department</label>
+            <select th:field="*{department}" id="department" class="form-control" required>
+                <option value="" selected disabled>-- Select department --</option>
+                <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+            </select>
+            <div th:if="${#fields.hasErrors('department')}" th:errors="*{department}" class="text-danger small"></div>
+        </div>
+        <div class="form-group">
+            <label for="position">Position</label>
+            <select th:field="*{position}" id="position" class="form-control" required>
+                <option value="" selected disabled>-- Select position --</option>
+                <option th:each="p : ${positions}" th:value="${p.id}" th:text="${p.title}"></option>
+            </select>
+            <div th:if="${#fields.hasErrors('position')}" th:errors="*{position}" class="text-danger small"></div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary" th:text="${employee.id == null} ? 'Save Employee' : 'Update Employee'"></button>
+    </div>
+</form>
